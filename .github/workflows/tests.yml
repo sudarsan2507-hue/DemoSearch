@@ -1,4 +1,4 @@
-name: checks
+name: tests
 
 on:
   push:
@@ -6,12 +6,16 @@ on:
   pull_request:
 
 jobs:
-  compile:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install test dependencies
+        run: pip install numpy pandas pytest
       - name: Check every Python file compiles
         run: python -m compileall -q .
+      - name: Run tests
+        run: python -m pytest -q -rs tests
