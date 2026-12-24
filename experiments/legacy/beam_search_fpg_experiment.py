@@ -24,6 +24,7 @@ beam search tolerates (or even benefits from) penalties that broke FAGS.
 """
 
 from __future__ import annotations
+import math
 
 import os
 import csv
@@ -69,7 +70,7 @@ def main():
 
         for pw in PENALTY_WEIGHTS:
             print(f"  penalty={pw}...")
-            if pw == 0.0:
+            if math.isclose(pw, 0.0):
                 results = plain_results
             else:
                 wrapped_verifier = PatternAwareVerifier(test_verifier, fpg, penalty_weight=pw)

@@ -15,6 +15,7 @@ Trees are independent, so paired tests are per tree; Holm over all tests.
 """
 
 from __future__ import annotations
+import math
 
 import csv
 import os
@@ -80,7 +81,7 @@ def main():
                     for n, fn in pol.items():
                         c = fn(tree, max(BUDGETS))
                         costs[n].append(np.inf if c is None else c)
-                    if rho == 0.0:
+                    if math.isclose(rho, 0.0):
                         for w in BEAM_WIDTHS:
                             ok, c = beam(tree, w, d)
                             bok[w].append(int(ok)); bcost[w].append(c)
@@ -96,7 +97,7 @@ def main():
                 for a, b in TESTS:
                     r = cluster_paired_test(succ[b][REPORT], succ[a][REPORT], cl, n_perm=4000, n_boot=400)
                     tests.append({"d_prime": d, "rho": rho, "max_delay": K, "comparison": f"{a} - {b}", **r})
-                if rho == 0.0:
+                if math.isclose(rho, 0.0):
                     for w in BEAM_WIDTHS:
                         r = cluster_paired_test(bok[w], bfm_at_beam[w], cl, n_perm=4000, n_boot=400)
                         beam_rows.append({"d_prime": d, "max_delay": K, "width": w, "mean_cost": float(np.mean(bcost[w])),

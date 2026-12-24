@@ -18,6 +18,10 @@ def run_experiment_on_dataset(
     use_rtc_lite: bool,
     certificate_bonus: float = 0.10,
 ) -> list[SearchResult]:
+    if use_rtc_lite:
+        # RTC-lite was taken out of failure_search; its last version is in
+        # archive/patches/patch_rtc.py. Fail clearly instead of with a TypeError.
+        raise NotImplementedError("RTC-lite is no longer part of failure_search")
     results = []
     for q in queries:
         memory = create_memory("top1", threshold=0.15)
@@ -28,7 +32,6 @@ def run_experiment_on_dataset(
             memory=memory,
             shield_depth=0, # No naive shield
             use_certificate=use_certificate,
-            use_rtc_lite=use_rtc_lite,
             certificate_bonus=certificate_bonus,
             max_backtracks=5,
         )
@@ -57,6 +60,9 @@ def main():
     eval_records = []
 
     for label, use_cert, use_rtc in configs:
+        if use_rtc:
+            print(f"\nSkipping {label}: RTC-lite was removed from failure_search.")
+            continue
         print(f"\nRunning {label}...")
         res = run_experiment_on_dataset(
             graph=graph, queries=queries, verifier=verifier, 

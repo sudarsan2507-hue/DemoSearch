@@ -61,7 +61,7 @@ class FailureMemory(ABC):
 
     def pop_best(self) -> Optional[MemoryEntry]:
         """Remove and return the highest-priority stored entry, or None."""
-        while self._heap:
+        if self._heap:
             _, _, _, entry = heapq.heappop(self._heap)
             return entry
         return None

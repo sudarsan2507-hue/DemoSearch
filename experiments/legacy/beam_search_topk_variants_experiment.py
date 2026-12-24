@@ -22,6 +22,7 @@ baseline (mean aggregation, no diversity penalty) - same 3 graph sizes /
 """
 
 from __future__ import annotations
+import math
 
 import os
 import csv
@@ -59,7 +60,7 @@ def run_size(size_label: str, num_nodes: int, query_count: int, seed: int) -> li
 
         for agg in AGGREGATIONS:
             for dpw in DIVERSITY_PENALTIES:
-                if agg == "mean" and dpw == 0.0:
+                if agg == "mean" and math.isclose(dpw, 0.0):
                     results = baseline_results  # this IS the baseline config
                 else:
                     print(f"  width={bw}, aggregation={agg}, diversity_penalty={dpw}...")
@@ -139,12 +140,12 @@ def main():
             "tested previously.\n\n"
         )
 
-        non_baseline = [r for r in all_records if not (r["aggregation"] == "mean" and r["diversity_penalty"] == 0.0)]
+        non_baseline = [r for r in all_records if not (r["aggregation"] == "mean" and math.isclose(r["diversity_penalty"], 0.0))]
 
         rf.write("SUM vs MEAN (diversity_penalty=0, isolating aggregation only)\n")
         rf.write("-" * 60 + "\n")
         sum_wins, sum_losses = 0, 0
-        for r in [x for x in non_baseline if x["aggregation"] == "sum" and x["diversity_penalty"] == 0.0]:
+        for r in [x for x in non_baseline if x["aggregation"] == "sum" and math.isclose(x["diversity_penalty"], 0.0)]:
             tag = ""
             if r["gain_vs_baseline"] > 0 and r["p_vs_baseline"] < 0.05:
                 tag, sum_wins = "  <-- SUM WINS", sum_wins + 1

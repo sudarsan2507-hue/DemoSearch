@@ -24,6 +24,7 @@ Per-tree paired tests, Holm over all tests.
 """
 
 from __future__ import annotations
+import math
 
 import csv
 import os
@@ -83,7 +84,7 @@ def main():
                         out = {n: fn(tree) for n, fn in pol.items()}
                         for n, c in out.items():
                             res[n].append(int(c is not None))
-                        if eps == 0.0:
+                        if math.isclose(eps, 0.0):
                             s1_violations += out["DFS+hard"] != out["DFS+defer"]
                             s1_violations += out["BestFirst-mean+hard"] != out["BestFirst-mean+defer"]
                     succ = {n: np.asarray(v) for n, v in res.items()}
